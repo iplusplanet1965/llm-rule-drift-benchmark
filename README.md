@@ -1,5 +1,7 @@
 # LLM Rule-Drift Benchmark v1 (`#LLMRuleDrift`)
 
+[English](README.md) | [繁體中文](#繁體中文快速說明) | [日本語](README.ja.md)
+
 > **Diagnostic benchmark only.** Measures **The Three-Layer Prompt Ceiling** and **The Memory Paradox** across any LLM—no vendor SDK, no proprietary runtime, no product pitch.
 
 Why does an LLM that obeys `"Reply in English only"` for dozens of turns suddenly switch back to Japanese or Traditional Chinese? Because probabilistic inference suffers from **recency bias**, **attention dilution**, and **context bleed**. Even stacking three common defenses—(1) System Prompt, (2) live human correction, and (3) memory re-injection—only *lowers* drift probability; it does not eliminate it.
@@ -81,6 +83,12 @@ Post your Markdown scorecard table (never include private prompts or API keys) w
 - **離線驗證計分器**：`python3 run_drift_benchmark.py --mode dry-run`。
 - **串接 API 自動實測**：支援任何 OpenAI 相容端點（OpenAI / Grok / OpenRouter / Ollama / vLLM），金鑰只從環境變數讀取、絕不寫入檔案或日誌。
 - **歡迎社群回報**：分享 Markdown 計分卡時請勿包含任何個人機敏資料或 API 金鑰，並標記 `#LLMRuleDrift` `#ThreeLayerCeiling`。
+
+---
+
+## Companion Research
+
+This repository is strictly a **vendor-neutral diagnostic benchmark** (MIT licensed) that reproduces the problem without pitching a product. For ongoing research on deterministic governance layers beyond prompt/memory defenses, see [https://wonderland.expert](https://wonderland.expert).
 
 ---
 
